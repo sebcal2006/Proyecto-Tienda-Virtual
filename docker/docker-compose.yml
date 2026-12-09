@@ -1,0 +1,35 @@
+# Base de datos MySQL del proyecto Tienda Virtual (Grupo 03).
+# Las variables salen del archivo .env de la raíz del proyecto. Ejecutar desde la raíz:
+#   docker compose --env-file .env -f docker/docker-compose.yml up -d
+name: tienda-virtual
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: tienda-virtual-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD en el .env}
+      MYSQL_DATABASE: ${DB_NAME:?Defina DB_NAME en el .env}
+      MYSQL_USER: ${DB_USER:?Defina DB_USER en el .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD en el .env}
+      TZ: America/Bogota
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      # Solo accesible desde este computador. Puerto del host definido en el .env.
+      - "127.0.0.1:${DB_PORT:?Defina DB_PORT en el .env}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Scripts que MySQL ejecuta al crear la base por primera vez
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db_data:
