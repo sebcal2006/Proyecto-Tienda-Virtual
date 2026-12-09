@@ -14,8 +14,6 @@
 
 Funciona en cualquier navegador y celular **sin iniciar sesión**. Los usuarios, productos y pedidos de prueba están escritos dentro de cada pantalla. La página de inicio del enlace es un índice con todas las pantallas por rol; desde cualquier pantalla, el botón **"Índice de pantallas"** vuelve a él. El código está en la carpeta [`prototipo/`](prototipo/) del repositorio.
 
-*Versión de diseño (lienzo de Claude, requiere iniciar sesión en Claude): [abrir lienzo](https://claude.ai/artifact/N13mHTbbtcnF7Y1WYjJyyc).*
-
 **Cuentas de prueba** (las mismas de la tabla `users` del script SQL)
 
 | Correo | Contraseña | Llega a |
